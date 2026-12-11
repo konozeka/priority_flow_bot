@@ -3,7 +3,7 @@ from datetime import datetime
 class Task:
     def __init__(self, user_id, text, urgent, important, task_id=None, done=False,
                 created_at=None, done_at=None):
-        self.id = task_id if task_id is not None else id(self)
+        self.id = task_id
         self.user_id = user_id
         self.text = text
         self.urgent = urgent

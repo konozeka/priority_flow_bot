@@ -15,6 +15,9 @@ async def start_add_task(message: Message, state: FSMContext):
 
 @router.message(AddTaskStates.waiting_for_text)
 async def process_task_text(message: Message, state: FSMContext):
+    if not message.text:
+        await message.answer("Пожалуйста, отправь текстовое описание задачи (стикеры и фото не подойдут):")
+        return
     await state.update_data(text=message.text)
     await state.set_state(AddTaskStates.waiting_for_urgent)
     await message.answer("Это срочно?", reply_markup=get_yes_no_kb())
