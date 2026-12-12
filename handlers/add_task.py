@@ -1,4 +1,5 @@
 from aiogram import Router, F
+from aiogram.filters import Command
 from aiogram.types import Message
 from aiogram.fsm.context import FSMContext
 
@@ -7,6 +8,14 @@ from keyboards.menus import get_yes_no_kb, get_main_menu
 from services.storage import add_task
 
 router = Router()
+
+@router.message(Command("cancel"))
+async def cmd_cancel(message: Message, state: FSMContext):
+    await state.clear()
+    await message.answer(
+        "Действие отменено. Возвращаюсь в главное меню.",
+        reply_markup=get_main_menu()
+    )
 
 @router.message(F.text == "➕ Добавить задачу")
 async def start_add_task(message: Message, state: FSMContext):
